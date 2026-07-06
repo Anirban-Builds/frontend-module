@@ -28,6 +28,7 @@ import HIDE_IMG from "../assets/images/hide.png"
 import VIEW_IMG from "../assets/images/view.png"
 import RESET_PNG from "../assets/images/reset.png"
 import "./styles/projchtroom.css"
+import { truncateFileName } from "../utils/TruncateFileName"
 
 const ProjectChatroom = ({full, setPadding}) => {
     const [login, setLogin] = useState(false)
@@ -44,7 +45,6 @@ const ProjectChatroom = ({full, setPadding}) => {
     const wsRef = useRef(null)
     const textareaRef = useRef(null)
     const [screenWidth, setScreenWidth] = useState(window.innerWidth)
-    const getScreenLength = screenWidth > 768 ? 200 : 50
     const bottomRef = useRef(null)
     const [file, setFile] = useState({state : false, link : null, object: null, type : null})
     const [filedropdown, setFileDropDown] = useState(false)
@@ -64,6 +64,7 @@ const ProjectChatroom = ({full, setPadding}) => {
     const usrnamelist = new Set(JSON.parse(localStorage.getItem('usrnamelist')) ||[])
 
     const HF_URL = "anirban0011-chatroom-app.hf.space"
+    // "localhost:7860"
 
     useEffect(()=>{
         if(user.username) setLogin(true)
@@ -608,6 +609,12 @@ const getUserColor = (username) => {
     localStorage.setItem('color', color)
 }
 
+const TruncateReply = (string)=>{
+ const getScreenLength = screenWidth > 768 ? 200 : 50
+ return string.length > getScreenLength ? string.slice(0, getScreenLength) + '...' : string
+}
+
+
 useEffect(()=>{
     if(!user.username) return
     getUserColor(user.username)
@@ -693,7 +700,7 @@ useEffect(()=>{
                             <div className="reply" onClick={()=>{HandleRowScroll(msgarr[msg.replyIndex].id)}}>
                                  <div className="bar-div"></div>
                                 <div className="text-div">{msgarr[msg.replyIndex].text ?
-                                msgarr[msg.replyIndex].text :(msgarr[msg.replyIndex].file ? `📄 ${msgarr[msg.replyIndex].fileName}` : "REPLY")}</div>
+                                TruncateReply(msgarr[msg.replyIndex].text) :(msgarr[msg.replyIndex].file ? `📄 ${truncateFileName(msgarr[msg.replyIndex].fileName, 40)}` : "REPLY")}</div>
                             </div>}
                             {msg.file && (loading[2] ? <div className="file-del-div"> Deleting File...{' '}
                             <svg className="spinner" viewBox="25 25 50 50">
@@ -724,7 +731,7 @@ useEffect(()=>{
                         <div className="reply-inner-div" onClick={()=>{HandleRowScroll(replymsg.id)}}>
                         <div className="bar-div"></div>
                         <div className="reply-col-div">
-                            <div >{replymsg.msg.length > getScreenLength ?  replymsg.msg.slice(0, getScreenLength) + '...' : replymsg.msg}</div>
+                            <div >{TruncateReply(replymsg.msg)}</div>
                         </div>
                         <div className="reply-cancel-btn" onClick={(e) => e.stopPropagation()}><Cancelbutton
                         setState={setReplyMsg}
