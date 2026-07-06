@@ -63,7 +63,7 @@ const ProjectChatroom = ({full, setPadding}) => {
     const [roomfull, setRoomFull] = useState(0)
     const usrnamelist = new Set(JSON.parse(localStorage.getItem('usrnamelist')) ||[])
 
-    const HF_URL = "huggingface.co/spaces/Anirban0011/chatroom-app"
+    const HF_URL = "anirban0011-chatroom-app.hf.space"
 
     useEffect(()=>{
         if(user.username) setLogin(true)
