@@ -129,7 +129,7 @@ const ProjectChatroom = ({full, setPadding}) => {
         localStorage.setItem('enter', true)
         setPadding(false)
 
-        wsRef.current = new WebSocket(`ws://${HF_URL}/chat?username=${user.username}`)
+        wsRef.current = new WebSocket(`wss://${HF_URL}/chat?username=${user.username}`)
         wsRef.current.onopen = () => {
             if (wsRef.current.readyState === WebSocket.OPEN) {
             console.log("web socket connected ✅")
