@@ -9,6 +9,7 @@ import RedirectLoginRoute from "../contexts/RedirectLogin"
 import ResetPwdProtectRoute from "../contexts/ResetpageProtect"
 import NotFound from "../components/pages/404"
 import ResetPwdPage from "../components/pages/Resetpwd"
+// import Test from "../components/pages/test"
 import { ProjPageRender } from "../components/common/projRender"
 import ScrollToTop from "../components/common/scrolltotop"
 
@@ -33,6 +34,7 @@ const Routespath = () => {
             </ProtectedRoute>
         }/>
         <Route path="projects/:project-id" element={<ProjPageRender/>}/>
+        {/* <Route path = "test" element = {Test}/> */}
         <Route path="*" element={<NotFound/>}/>
         <Route path="reset-pwd/:token" element={
             <ResetPwdProtectRoute>
