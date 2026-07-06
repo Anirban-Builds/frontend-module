@@ -135,7 +135,7 @@ const Addprojform = ({setState, onProjAdd}) => {
     <Cancelbutton
     setState={setState}
     booltype={true}
-    className='form-close-btn'/>
+    />
         <div className='projcoverimg'>
         <Fileuploader
         submitState={cancelState}

@@ -3,13 +3,13 @@ import Home from "../components/pages/Home"
 import Projects from "../components/pages/Projects"
 import Login from "../components/pages/Login"
 import Account from "../components/pages/Account"
-import Contact from "../components/common/Contact"
+import Contact from "../components/pages/Contact"
+// import Test from "../components/pages/test"
 import ProtectedRoute from "../contexts/ProtectPage"
 import RedirectLoginRoute from "../contexts/RedirectLogin"
 import ResetPwdProtectRoute from "../contexts/ResetpageProtect"
 import NotFound from "../components/pages/404"
 import ResetPwdPage from "../components/pages/Resetpwd"
-// import Test from "../components/pages/test"
 import { ProjPageRender } from "../components/common/projRender"
 import ScrollToTop from "../components/common/scrolltotop"
 
@@ -28,13 +28,13 @@ const Routespath = () => {
             </RedirectLoginRoute>
             }/>
         <Route path="contact" element = {<Contact/>}/>
+        {/* <Route path = "test" element = {<Test/>}/> */}
         <Route path="account" element = {
             <ProtectedRoute>
                 <Account/>
             </ProtectedRoute>
         }/>
         <Route path="projects/:project-id" element={<ProjPageRender/>}/>
-        {/* <Route path = "test" element = {Test}/> */}
         <Route path="*" element={<NotFound/>}/>
         <Route path="reset-pwd/:token" element={
             <ResetPwdProtectRoute>

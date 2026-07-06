@@ -511,12 +511,9 @@
     }
 
 .projcontdapp-contract-desc-div {
-flex-direction: column;
-gap: 4px
+    flex-direction: column;
+    gap: 4px
 }
-
-
-
 }
 
 

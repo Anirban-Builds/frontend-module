@@ -27,6 +27,7 @@ const UserContextWrapper = ({ children })=>{
   if(!res2.ok)
   {
     console.log("Error during data fetch")
+    setUser(prev => ({ ...prev, authFailed: true }))
     return
   }
 }

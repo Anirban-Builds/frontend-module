@@ -34,6 +34,10 @@
     min-height: 200px;
 }
 
+.proj-main-div.no-pad{
+    padding: 0;
+}
+
 .outer-banner-div{
     width: 100%;
     display: flex;
@@ -138,6 +142,10 @@
     margin-bottom: 1rem;
 }
 
+.outer-banner-div.full{
+    margin-bottom: 0rem;
+}
+
 .proj-banner-div{
     width: auto;
     height: auto;
@@ -168,13 +176,17 @@
 
 .fullsc-div.active{
     position: fixed;
-    top: 1.7rem;
-    right: 0.4rem;
+    top: 0.8rem;
+    right: 0rem;
 }
 
 .proj-main-div{
     width: 98%;
     padding: 0.5rem;
+}
+
+.proj-main-div.full{
+    height: 97vh;
 }
 
 }

@@ -1,5 +1,5 @@
 import { useState, useEffect} from "react"
-import { useNavigate } from "react-router"
+import { useNavigate, useSearchParams } from "react-router"
 import { useUser } from "../../contexts/UserContext"
 import Ham from "../common/Ham"
 import PopupCard from "../common/popupCard"
@@ -20,6 +20,7 @@ const Login = () => {
     const [msg, setMsg] = useState("")
     const[failurestate, setFailurestate] = useState(false)
     const navigate = useNavigate()
+    const [searchParams] = useSearchParams()
     const {setUser} = useUser()
     const [signUp, setSignUp] = useState(false)
     const [upwd, setUpwd] = useState('')
@@ -27,6 +28,8 @@ const Login = () => {
     const[loading, setLoading] = useState(false)
     const[inptype, setInpType] = useState(false)
     const[cnfstate, setCnfState] = useState(false)
+
+    const fromProject = searchParams.get("fromProject")
 
     const LoginWithGithub = () => {
         window.location.assign(githubAuthURL)
@@ -92,6 +95,10 @@ const Login = () => {
             })}
             localStorage.setItem('cookieset', '1')
             setLoading(false)
+            if(fromProject){
+                navigate(`/projects/${fromProject}`)
+                return
+            }
             navigate("/")
             return
         }
@@ -171,6 +178,10 @@ const Login = () => {
             })
         localStorage.setItem('cookieset', '1')
         setLoading(false)
+        if(fromProject){
+                navigate(`/projects/${fromProject}`)
+                return
+            }
         navigate("/")
     })
 

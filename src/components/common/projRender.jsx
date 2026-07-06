@@ -54,6 +54,7 @@ const ProjPageRender = () =>{
     const [popup, setPopup] = useState(false)
     const [msg, setMsg] = useState("")
     const [failurestate, setFailureState] = useState(true)
+    const [padding, setPadding] = useState(!true)
 
     projectId = projectId.
             split("-").
@@ -82,7 +83,7 @@ const ProjPageRender = () =>{
             {!full && <div className="project-title">{
             projectId}
             </div>}
-            <div className="outer-banner-div">
+            <div className={`outer-banner-div ${full ? "full" : ""}`}>
             {!full &&
                <div className="proj-banner-div">
                 <button className="proj-back-btn"
@@ -104,7 +105,7 @@ const ProjPageRender = () =>{
                 </button>
                 </div>
             </div>
-            <div className="proj-main-div"
+            <div className={`proj-main-div ${padding ? "" : "no-pad"} ${full ? "full" : ""}`}
             >
                 <Project
                 popup = {popup}
@@ -113,6 +114,7 @@ const ProjPageRender = () =>{
                 setMsg = {setMsg}
                 full = {full}
                 setFailureState = {setFailureState}
+                setPadding = {setPadding}
                 />
             </div>
         </div>

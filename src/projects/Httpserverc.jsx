@@ -4,14 +4,14 @@ import { ProjectLoading } from "../components/common/ProjCommonComp"
 import RESET_PNG from "../assets/images/reset.png"
 import "./styles/projhttpserverc.css"
 
-const projHttpsercerc = ({popup, msg, setPopup, setMsg})=> {
+const ProjHttpsercerc = ({popup, msg, setPopup, setMsg})=> {
     const[resultstatus, setResultstatus] = useState(false)
     const [loading, setLoading] = useState(false)
 
 const HandleSubmit = AsyncHandler(async()=>{
         setLoading(true)
 
-        const HF_URL = "https://anirban0011-http-server-c.hf.space/predict"
+        const HF_URL = "https://anirban0011-http-server-c.hf.space/"
 
         const res = await fetch(HF_URL, {
         method: "GET",
@@ -66,4 +66,4 @@ const HandleSubmit = AsyncHandler(async()=>{
     </>)
 }
 
-export default projHttpsercerc
+export default ProjHttpsercerc

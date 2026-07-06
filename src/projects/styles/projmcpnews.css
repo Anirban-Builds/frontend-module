@@ -49,6 +49,10 @@
     background: #27272f;
 }
 
+.dark .projmcpnews-input-div textarea{
+    scrollbar-color: #444 #1a1a1a;
+}
+
 .projmcpnews-input-div button{
     display: flex;
     justify-content: center;
