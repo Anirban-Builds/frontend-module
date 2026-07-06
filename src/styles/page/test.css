@@ -1,0 +1,12 @@
+.test-main-div{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 90%;
+    height: 100vh;
+    gap: 1rem;
+    background: var(--bg);
+    margin: auto;
+    position: relative;
+}

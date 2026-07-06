@@ -1,5 +1,6 @@
 .env
 node_modules
+src/components/pages/test.jsx
 
 # Playwright
 /test-results/
