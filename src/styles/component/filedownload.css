@@ -1,0 +1,90 @@
+.file-received{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+    min-height: 100px;
+    gap: 5px;
+}
+
+.file-received .file-text-div{
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  width: fit-content;
+  height: fit-content;
+  /* border: 1px solid black; */
+  background: transparent;
+  font-size: 13px;
+  white-space: nowrap;
+  border-radius: 10px;
+}
+
+.file-received-icon{
+    position: relative;
+    min-width: 70px;
+    min-height: 70px;
+    border-radius: 10px;
+}
+
+.file-received svg{
+  position: absolute;
+  top: 15%;
+  left: 15%;
+  width: 70%;
+  height: 70%;
+  transform: rotate(-90deg);
+}
+
+.file-received circle {
+    fill: none;
+    stroke-width: 6;
+    stroke-linecap: round;
+  }
+
+.file-received .bg { stroke: #ced0d4; }
+
+.file-received .fill {
+    stroke: #22c55e;
+    stroke-dasharray: 339.292;
+    stroke-dashoffset: 339.292;
+    transition: stroke-dashoffset 0.2s linear;
+  }
+
+.file-received button{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    height:50%;
+    width: 50%;
+    background: transparent;
+    border: none;
+    overflow: hidden;
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+    transform: translate(-50%, -50%);
+    display: flex;
+    padding: 0.35rem;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    /* color: var(--bg); */
+}
+
+.file-received button:hover{
+  background:#dee;
+}
+
+.dark .file-received button:hover{
+  background:#1b1b1b;
+}
+
+.file-received button img{
+    transform: rotate(180deg);
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}

@@ -1,0 +1,34 @@
+.overlay-main-div {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.overlay-main-div .cancel-btn{
+    position: fixed;
+    top: 1%;
+    right: 1%;
+    z-index: 6;
+}
+
+.overlay-main-div :is(img, video) {
+  max-width: 90vw;
+  max-height: 80vh;
+  width: auto;
+  height: auto;
+}
+
+.overlay-main-div iframe {
+  width: 80vw;
+  height: 90vh;
+  scrollbar-width: thin;
+  scrollbar-color: #17171f transparent;
+}

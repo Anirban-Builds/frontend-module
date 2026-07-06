@@ -22,6 +22,7 @@
 }
 
 .addprojform.scrolling{
+  scrollbar-width: thin;
   scrollbar-color: #aaa transparent ;
 }
 
@@ -41,6 +42,12 @@
 
 .addprojform .sub-btn:hover {
   background: #0056b3;
+}
+
+.addprojform .cancel-btn{
+  position: fixed;
+  top : 1%;
+  right : 1%;
 }
 
 .addprojbuff{

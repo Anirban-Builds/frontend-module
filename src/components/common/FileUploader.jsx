@@ -1,17 +1,26 @@
 import { useState, useEffect, useRef } from "react"
 import Cancelbutton from "./Cancelbtn"
+import { truncateFileName } from "../../utils/TruncateFileName"
+import ARROW_IMG from "../../assets/images/arrow.png"
+import TICK_IMG from "../../assets/images/correct.png"
 import "../../styles/component/fileuploader.css"
 
-const Fileuploader = ({submitState,
+const Fileuploader = ({submitState=true,
                         setState,
                         uploadText,
                         inputId,
                         file,
-                        accept="image/*"}) => {
+                        accept="image/*",
+                        fileUploadFunction=null,
+                        fileUploadDeps,
+                        uploadstate,
+                        cancelRef}) => {
 
     const[preview, setPreview] = useState({type : null, url : null, name : null})
     const [dragOver, setDragOver] = useState(false)
     const inputRef = useRef(null)
+    const totalCircumference = 339.292
+    const strokeDashoffset = totalCircumference - (uploadstate / 100) * totalCircumference
 
     const handleFileChange = (e) =>{
     if(e.target.files){
@@ -20,11 +29,7 @@ const Fileuploader = ({submitState,
 
     const handleFile = (file) =>{
         setState(file)
-         if (file.type.startsWith("image/")) {
-        setPreview({ type: "image", url: URL.createObjectURL(file) })
-        } else {
-            setPreview({ type: "file", name: file.name })
-        }
+        setPreview({ type: file.type, url: URL.createObjectURL(file), name : file.name })
     }
 
     const handleDrag = (e) => {
@@ -39,29 +44,44 @@ const Fileuploader = ({submitState,
     }
 
     useEffect(() => {
-    if (!file) {
+    if (!file || file.object=== null) {
         setPreview({type : null, url : null, name : null})
          if (inputRef.current) inputRef.current.value = ""
     }
     else if (file instanceof Blob) handleFile(file)
 }, [file])
 
-    return (
+return (
         <div
-        className={`drop-zone ${dragOver ? "drag-over" : ""}`}
+        className={`drop-zone ${dragOver ? "drag-over" : ""} ${fileUploadDeps ? "upload":""}`}
         onDragOver={handleDrag}
         onDragLeave={()=>{setDragOver(false)}}
         onDrop={handleDrop}>
         {preview.type ?
         (
         <div className="preview">
-        {preview.type === "image" ?
+        { fileUploadDeps ?
+        <>
+        <div className="file-upload">
+            <svg viewBox="0 0 120 120">
+            <circle className="bg" cx="60" cy="60" r="54"/>
+            <circle className="fill" cx="60" cy="60" r="54"
+             style={{ strokeDashoffset: strokeDashoffset }}
+            />
+            </svg>
+        {!uploadstate ? <button onClick={()=>fileUploadFunction()}><img src={ARROW_IMG} alt="↑" /></button>
+        : uploadstate == 100 ? <button onClick={(e) => { e.preventDefault(); e.stopPropagation() }}>
+            <img src={TICK_IMG} alt="OK" /></button>: <button onClick={()=>{if (cancelRef.current) {cancelRef.current()}}}>✕</button>}
+        </div>
+        <div className="file-name">{truncateFileName(preview.name)}</div>
+        </>
+        :
+        (preview.type.startsWith("image/") ?
         <img src={preview.url} alt="Preview" /> :
-         <div className="file-name">📄 {preview.name}</div>}
-
+         <div className="file-name">📄 {preview.name}</div>)}
         {!submitState ? "":
         <Cancelbutton
-        className="cancel-btn"
+        // className="cancel-btn"
         setState={() => {
         setPreview({type : null, url : null, name : null})
         setState(null)}}

@@ -2,6 +2,7 @@ import { useState} from "react"
 import AsyncHandler from "../utils/AsyncHandler"
 import DropDownComp from "../components/common/dropdown"
 import TableComp from "../components/common/tablecomp"
+import HandleRowScroll from "../utils/scrollToDiv"
 import { ProjectLoading } from "../components/common/ProjCommonComp"
 import "./styles/projschler.css"
 
@@ -165,16 +166,6 @@ const ProjectCPUSchler = ({popup, setPopup, setMsg, full}) => {
         setAT(at.slice(0, -1))
         setBurst(burst.slice(0, -1))
         setPrts(prts.slice(0, -1))
-    }
-
-    const HandleRowScroll = (id) => {
-        const row = document.getElementById(`row ${id}`)
-        if (!row) return
-        row.scrollIntoView({ behavior: "smooth", block: "center" })
-        row.classList.add("highlight")
-        setTimeout(() => {
-            row.classList.remove("highlight")
-        }, 1500)
     }
 
   const columns = [
