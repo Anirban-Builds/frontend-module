@@ -70,27 +70,27 @@ const ProjectCPUSchler = ({popup, setPopup, setMsg, full}) => {
 
         setMsg(<ProjectLoading />)
 
-        const HF_URL = `https://anirban0011-cpu-scheduler.hf.space/${algo}`
+        const HF_URL = `https://anirban0011-cpu-scheduler.hf.space/algo?algo=${algo}`
 
         const res = await fetch(HF_URL, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(body)
         })
+        const data = await res.json()
 
-        if (!res.ok) {
+        if (data.code !== 200) {
             setPopup(true)
             setMsg("Project run error 😨")
             setLoading(false)
             return
         }
 
-        const data = await res.json()
         setResultStatus(true)
         setLoading(false)
-        setResult(data.result)
-        setGcq(data.gcq)
-        SetavgTime(data.avg)
+        setResult(data.data.result)
+        setGcq(data.data.gcq)
+        SetavgTime(data.data.avg)
         setRows([])
         setAT([])
         setBurst([])
