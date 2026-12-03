@@ -1,13 +1,23 @@
-function ship($name, $msg) {
+function shipfe($name, $msg, [string[]]$files) {
+
+     if (-not $name -or -not $msg) {
+        Write-Host "Provide both Branch Name and Message !" -ForegroundColor Red
+        return
+    }
     git checkout -b $name
-    git add -A
+    if ($LASTEXITCODE -ne 0) { Write-Host "Create branch failed !" -ForegroundColor Red; return }
+    
+    if ($files) {git add $files} else {git add -A}
+
     git commit -m $msg
+    if ($LASTEXITCODE -ne 0) { Write-Host "Commit failed !" -ForegroundColor Red; return }
+
     git push origin $name
+    if ($LASTEXITCODE -ne 0) { Write-Host "Push failed !" -ForegroundColor Red; return }
 
     git checkout master
-    git branch -D $name
 
-    Write-Host "Push Successfull 🚀" -ForegroundColor Green
+    Write-Host "Push Successful 🚀" -ForegroundColor Green
     $merged = $false
     $attempts = 0
     $dotCount = 0
@@ -30,12 +40,20 @@ function ship($name, $msg) {
             Write-Host "✅ Local master synced " -ForegroundColor Green
             $merged = $true
         } else {
-            if ($attempts -gt 500) {
+            if ($attempts -gt 1200) {
                 Write-Host "❌ GitHub Timeout ⌛" -ForegroundColor Red
                 break
+                }
             }
         }
-        Start-Sleep -Milliseconds 100
-        $dotCount++
+    Start-Sleep -Milliseconds 100
+    $dotCount++
     }
-}}
+    if($merged){
+        git branch -D $name
+        Write-Host "Local branch '$name' deleted" -ForegroundColor Green
+    } else {
+        Write-Host "Branch '$name' delete failed due to merge failure" -ForegroundColor Yellow
+    }
+
+}

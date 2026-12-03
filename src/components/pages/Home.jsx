@@ -82,7 +82,7 @@ const Home = () => {
 
 useEffect(()=>{
   const fetchsiteStatus = async()=> {
-  const res = await fetch('https://api.instatus.com/v1/pages', {
+  const res = await fetch('https://api.instatus.com/v2/pages', {
   headers: {
     Authorization: `Bearer ${import.meta.env.VITE_INSTATUS_KEY}`
   }
