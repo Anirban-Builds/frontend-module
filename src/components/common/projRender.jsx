@@ -54,7 +54,7 @@ const ProjPageRender = () =>{
     const [popup, setPopup] = useState(false)
     const [msg, setMsg] = useState("")
     const [failurestate, setFailureState] = useState(true)
-    const [padding, setPadding] = useState(!true)
+    const [padding, setPadding] = useState(true)
 
     projectId = projectId.
             split("-").
