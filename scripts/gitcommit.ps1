@@ -51,7 +51,7 @@ function shipfe($name, $msg, [string[]]$files) {
     Start-Sleep -Milliseconds 100
     }
     if($merged){
-        git branch -d $name
+        git branch -D $name
         Write-Host "Local branch '$name' Deleted" -ForegroundColor Green
     } else {
         Write-Host "Branch '$name' Delete failed due to merge failure" -ForegroundColor Red
