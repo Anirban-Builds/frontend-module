@@ -32,28 +32,29 @@ function shipfe($name, $msg, [string[]]$files) {
         if ($attempts % 25 -eq 0) {
         git fetch origin master --quiet
 
-        $localRev = git rev-parse master
-        $remoteRev = git rev-parse origin/master
+        # $localRev = git rev-parse master
+        # $remoteRev = git rev-parse origin/master
+        $behind = [int](git rev-list --count master..origin/master)
 
-        if ($localRev -ne $remoteRev) {
+        if ($behind -gt 0) {
             git pull origin master
             Write-Host "✅ Local master synced " -ForegroundColor Green
             $merged = $true
         } else {
-            if ($attempts -gt 1200) {
+            if ($attempts -gt 6000) {
                 Write-Host "❌ GitHub Timeout ⌛" -ForegroundColor Red
                 break
                 }
             }
         }
-    Start-Sleep -Milliseconds 100
     $dotCount++
+    Start-Sleep -Milliseconds 100
     }
     if($merged){
-        git branch -D $name
-        Write-Host "Local branch '$name' deleted" -ForegroundColor Green
+        git branch -d $name
+        Write-Host "Local branch '$name' Deleted" -ForegroundColor Green
     } else {
-        Write-Host "Branch '$name' delete failed due to merge failure" -ForegroundColor Yellow
+        Write-Host "Branch '$name' Delete failed due to merge failure" -ForegroundColor Red
     }
 
 }
