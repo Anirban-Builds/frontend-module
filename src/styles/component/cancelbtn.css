@@ -17,3 +17,7 @@
 .cancel-btn:hover{
     color: #fff;
 }
+
+.dark .cancel-btn{
+    border: 1px solid #fff;
+}
