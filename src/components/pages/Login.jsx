@@ -32,6 +32,9 @@ const Login = () => {
     const fromProject = searchParams.get("fromProject")
 
     const LoginWithGithub = () => {
+        if (fromProject) {
+            localStorage.setItem("fromProject", fromProject)
+        }
         window.location.assign(githubAuthURL)
     }
 
@@ -95,8 +98,10 @@ const Login = () => {
             })}
             localStorage.setItem('cookieset', '1')
             setLoading(false)
-            if(fromProject){
-                navigate(`/projects/${fromProject}`)
+            const fp = localStorage.getItem("fromProject")
+            localStorage.removeItem("fromProject")
+            if(fp){
+                navigate(`/projects/${fp}`)
                 return
             }
             navigate("/")
