@@ -82,7 +82,7 @@
 }
 
 .home-layout .search-bar .search-cancelbtn{
-  position: absolute;
+    position: absolute;
     top: 1.5rem;
     transform: translateY(-50%);
     border-radius: 50%;
@@ -91,6 +91,7 @@
     border: none;
     color: #ccc;
     font-weight: 600;
+    font-size: 18px;
     background-color: #140202a5;
     cursor: pointer;
     right: 0.67rem;
