@@ -64,7 +64,10 @@ const ProjectChatroom = ({full, setPadding}) => {
     const usrnamelist = new Set(JSON.parse(localStorage.getItem('usrnamelist')) ||[])
 
     const HF_URL = "anirban0011-chatroom-app.hf.space"
-    // "localhost:7860"
+    // const HF_URL = "localhost:7860"
+    const IS_LOCAL = HF_URL.startsWith("localhost")
+    const HTTP_BASE = `${IS_LOCAL ? "http" : "https"}://${HF_URL}`
+    const WS_BASE = `${IS_LOCAL ? "ws" : "wss"}://${HF_URL}`
 
     useEffect(()=>{
         if(user.username) setLogin(true)
@@ -118,7 +121,7 @@ const ProjectChatroom = ({full, setPadding}) => {
     const handleEnterRoom = AsyncHandler(async (isReload = false)=>{
         setLoading(prev => ({ ...prev, [1]: true }))
         // check if room is full
-        const res = await fetch(`https://${HF_URL}/room`)
+        const res = await fetch(`${HTTP_BASE}/room`)
         const data = await res.json()
         if(data.data.full === "1"){
             setRoomFull(1)
@@ -130,7 +133,7 @@ const ProjectChatroom = ({full, setPadding}) => {
         localStorage.setItem('enter', true)
         setPadding(false)
 
-        wsRef.current = new WebSocket(`wss://${HF_URL}/chat?username=${user.username}`)
+        wsRef.current = new WebSocket(`${WS_BASE}/chat?username=${user.username}`)
         wsRef.current.onopen = () => {
             if (wsRef.current.readyState === WebSocket.OPEN) {
             console.log("web socket connected ✅")
@@ -456,7 +459,7 @@ const ProjectChatroom = ({full, setPadding}) => {
         setSubmitstate(false)
         const formData = new FormData()
         formData.append('file', file.object)
-        const data = await xhrUpload(`https://${HF_URL}/upload`,
+        const data = await xhrUpload(`${HTTP_BASE}/upload`,
             formData,
             setUploadProgress,
             (cancelFn) => { cancelUploadRef.current = cancelFn }
@@ -494,7 +497,7 @@ const ProjectChatroom = ({full, setPadding}) => {
 
     const handleFileDelete = AsyncHandler(async (index) => {
         setLoading(prev => ({ ...prev, [2]: true }))
-        const res = await fetch(`https://${HF_URL}/delete`, {
+        const res = await fetch(`${HTTP_BASE}/delete`, {
             method: 'DELETE',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ url: msgarr[index].fileLink })
