@@ -20,8 +20,12 @@
   left: 12px;
 }
 
-.ham .ham-menu.open{
+.ham .ham-menu.open, .ham .navbar{
   background: url("../../assets/images/1153879.jpg");
+}
+
+.ham .navbar .nav-items a{
+  color: white;
 }
 
 .dark .ham .ham-menu.open, .dark .ham .navbar{
