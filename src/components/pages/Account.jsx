@@ -121,12 +121,12 @@ const Account = () => {
                 'Content-type' : "application/json",
             },
             credentials : "include",
-            body : JSON.stringify({
-                email : curuser.email,
-                ghEmail : curuser.ghEmail,
-                avatar : curuser.avatar,
-                masteruser : curuser.masteruser,
-            })
+            // body : JSON.stringify({
+            //     email : curuser.email,
+            //     ghEmail : curuser.ghEmail,
+            //     avatar : curuser.avatar,
+            //     masteruser : curuser.masteruser,
+            // })
         })
 
         if(!res.ok){
