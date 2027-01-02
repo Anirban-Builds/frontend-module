@@ -7,7 +7,11 @@ import FormSubmit from "../../utils/Formsubmit"
 import SignupForm from "../common/SignupForm"
 import AsyncHandler from "../../utils/AsyncHandler"
 import useFailurePopup from "../../hooks/failurepopup"
-import { githubAuthURL, PATH_GH_LOGIN, PATH_USER_LOGIN } from "../../constants/constants"
+import { 
+    githubAuthURL, 
+    PATH_GH_LOGIN, 
+    PATH_USER_LOGIN, 
+    DOMAIN } from "../../constants/constants"
 import GithubLogo from "../../assets/images/github-logo.png"
 import HIDE_PNG from "../../assets/images/hide.png"
 import VIEW_PNG from "../../assets/images/view.png"
@@ -207,6 +211,9 @@ const Login = () => {
 
     return (
         <>
+        <title>Login | AnirbanBuilds</title>
+        <meta name="description" content="Login to AnirbanBuilds" />
+        <link rel="canonical" href={`https://${DOMAIN}/login`} />
         {popup && <PopupCard
         message={msg}
         setpopupState={setPopup}
