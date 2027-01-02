@@ -159,8 +159,7 @@ const Projects = () => {
     <>
     <title>Projects | AnirbanBuilds</title>
     <meta name="description" content="Projects Hosted on AnirbanBuilds" />
-    <link rel="canonical" href={`https://${DOMAIN}/`} />
-        <link rel="canonical" href={`https://${DOMAIN}/projects`} />
+    <link rel="canonical" href={`https://${DOMAIN}/projects`} />
         {loading && (
     <div className="loading-overlay">
         <span className="loading-text">Loading projects</span>
