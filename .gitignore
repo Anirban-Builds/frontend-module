@@ -10,3 +10,5 @@ src/components/pages/test.jsx
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+
+/dist
