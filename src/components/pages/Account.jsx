@@ -211,6 +211,8 @@ const Account = () => {
 
     return(
     <>
+    <title>Your Account | AnirbanBuilds</title>
+    <meta name="robot" content="noindex" />
     {popup && <PopupCard
     message={msg}
     setpopupState={setPopup}

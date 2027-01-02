@@ -25,4 +25,5 @@ export const PATH_OTP_GHUSER = `${import.meta.env.VITE_BACKEND_BASE_URI}/users/g
 export const PATH_VER_TOKEN = `${import.meta.env.VITE_BACKEND_BASE_URI}/users/verify-token`
 export const PATH_STAR_GIT_REPO = `${import.meta.env.VITE_BACKEND_BASE_URI}/users/star-repo`
 export const PATH_FORK_GIT_REPO = `${import.meta.env.VITE_BACKEND_BASE_URI}/users/fork-repo`
-export const MAIL_ID = "contact@anirbanbuilds.online"
+export const DOMAIN = `anirbanbuilds.online`
+export const MAIL_ID = `contact@${DOMAIN}`

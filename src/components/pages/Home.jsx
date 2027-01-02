@@ -5,7 +5,7 @@ import PopupCard from "../common/popupCard"
 import {SearchBar} from "../common/searchcomp"
 import { useUser } from "../../contexts/UserContext"
 import useFailurePopup from "../../hooks/failurepopup"
-import { PROJ_GET_TITLE } from "../../constants/constants"
+import { PROJ_GET_TITLE, DOMAIN } from "../../constants/constants"
 import AsyncHandler from "../../utils/AsyncHandler"
 import "../../styles/page/home.css"
 
@@ -95,6 +95,9 @@ fetchsiteStatus()
 
 return (
   <>
+    <title>Developer website | AnirbanBuilds</title>
+    <meta name="description" content="Developer Website for Anirban’s projects" />
+    <link rel="canonical" href={`https://${DOMAIN}/`} />
     <Ham state={stateham} setState={setStateham}/>
 
     <div className="home-layout">

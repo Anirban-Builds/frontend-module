@@ -1,6 +1,6 @@
 import { useState } from "react"
 import Ham from "../common/Ham"
-import { MAIL_ID } from "../../constants/constants"
+import { MAIL_ID, DOMAIN } from "../../constants/constants"
 import "../../styles/page/contact.css"
 const Contact = () => {
     const [stateham, setStateham] = useState(false)
@@ -8,6 +8,9 @@ const Contact = () => {
 
     return(
         <>
+        <title>Contact | AnirbanBuilds</title>
+        <meta name="description" content="Contact AnirbanBuilds" />
+        <link rel="canonical" href={`https://${DOMAIN}/contact`}/>
         <div className="ham-contact">
             <Ham state={stateham} setState={setStateham}/>
         </div>

@@ -10,7 +10,7 @@ import { useProj } from "../../contexts/ProjectContext"
 import { useNavigate } from "react-router"
 import showPopup from "../../hooks/showPopup"
 import {useUser} from "../../contexts/UserContext"
-import { PROJ_GET_PATH, TAGS } from "../../constants/constants"
+import { PROJ_GET_PATH, TAGS, DOMAIN } from "../../constants/constants"
 import "../../styles/page/projects.css"
 
 const Projects = () => {
@@ -156,7 +156,12 @@ const Projects = () => {
   [stateaddproj])
 
     return (
-        <>{loading && (
+    <>
+    <title>Projects | AnirbanBuilds</title>
+    <meta name="description" content="Projects Hosted on AnirbanBuilds" />
+    <link rel="canonical" href={`https://${DOMAIN}/`} />
+        <link rel="canonical" href={`https://${DOMAIN}/projects`} />
+        {loading && (
     <div className="loading-overlay">
         <span className="loading-text">Loading projects</span>
         <span className="loading-dots"></span>
